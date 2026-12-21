@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+        form {
+            width: 300px;
+            padding: 20px;
+            border: 1px solid black;
+        }
+        input, select {
+            margin: 8px;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    Roll Number:
+    <input type="text" id="roll"><br>
+
+    Name:
+    <input type="text" id="name"><br>
+
+    Email:
+    <input type="email" id="email"><br>
+
+    Phone:
+    <input type="text" id="phone" maxlength="10"><br>
+
+    Branch:
+    <select id="branch">
+        <option value="">Select Branch</option>
+        <option>CSE</option>
+        <option>ECE</option>
+        <option>EEE</option>
+        <option>IT</option>
+        <option>MECH</option>
+    </select><br>
+
+    Year:<br>
+    <input type="radio" name="year" value="1st">1st
+    <input type="radio" name="year" value="2nd">2nd
+    <input type="radio" name="year" value="3rd">3rd
+    <input type="radio" name="year" value="4th">4th
+    <br><br>
+
+    <input type="submit" value="Register">
+    <input type="reset" value="Clear">
+
+</form>
+
+<script>
+function validateForm() {
+
+    let roll = document.getElementById("roll").value;
+    let phone = document.getElementById("phone").value;
+
+    if (!/^[0-9]+$/.test(roll)) {
+        alert("Roll Number must contain only digits");
+        return false;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Phone number must be exactly 10 digits");
+        return false;
+    }
+
+    if (document.getElementById("name").value.trim() == "" ||
+        document.getElementById("email").value.trim() == "" ||
+        document.getElementById("branch").value == "" ||
+        document.querySelector('input[name="year"]:checked') == null) {
+        alert("Please fill all fields");
+        return false;
+    }
+
+    alert("Student Registered Successfully!");
+    return true;
+}
+</script>
+
+</body>
+</html>
+
